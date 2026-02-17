@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Results</title>
+</head>
+<body>
+  <h2>Available Pandits for <%= ritual %></h2>
+  <% if (pandits.length === 0) { %>
+    <p>No pandits found.</p>
+  <% } %>
+  <% pandits.forEach(p => { %>
+    <div>
+      <h3><%= p.name %></h3>
+      <p>Price: ₹<%= p.price %></p>
+      <p>Rating: <%= p.rating %></p>
+      <form action="/book" method="POST">
+        <input type="hidden" name="pandit_name" value="<%= p.name %>">
+        <input type="hidden" name="ritual" value="<%= ritual %>">
+        <input type="date" name="date" required>
+        <button type="submit">Book Now</button>
+      </form>
+      <hr>
+    </div>
+  <% }) %>
+  <a href="/">Back</a>
+</body>
+</html>
